@@ -168,7 +168,11 @@
 
   function findProduct(n) {
     const id = Number(n);
-    return PRODUCTS.find((p) => p.id === id) || null;
+    const byId = PRODUCTS.find((p) => p.id === id);
+    if (byId) return byId;
+    const key = String(n || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+    if (!key) return null;
+    return PRODUCTS.find((p) => p.name.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase() === key) || null;
   }
 
   function setPrompt(text) {
