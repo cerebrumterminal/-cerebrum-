@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CEREBRUM // terminal</title>
+  <meta name="description" content="CEREBRUM — loja de banners em terminal. Pagamento em USDT." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="atmosphere" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+  <div class="scanlines" aria-hidden="true"></div>
+
+  <main class="crt" id="crt">
+    <header class="titlebar">
+      <div class="titlebar-left">
+        <span class="dot"></span>
+        <span class="brand-mark">CEREBRUM</span>
+        <span class="dim">//</span>
+        <span class="brand-sub">terminal</span>
+      </div>
+      <div class="titlebar-right">
+        <span id="clock" class="dim"></span>
+        <span class="pill">USDT</span>
+      </div>
+    </header>
+
+    <section class="screen" id="screen">
+      <div id="output" class="output" role="log" aria-live="polite"></div>
+      <form id="prompt-form" class="prompt-line" autocomplete="off">
+        <label class="prompt" id="prompt-label" for="cmd">CEREBRUM&gt;</label>
+        <input id="cmd" name="cmd" type="text" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off" autofocus />
+        <span class="block-cursor" aria-hidden="true"></span>
+      </form>
+    </section>
+
+    <footer class="statusbar">
+      <span>digite <em>help</em> para os comandos</span>
+      <span class="dim">entrega manual após confirmação do pagamento</span>
+    </footer>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="vendor/qrcode.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
