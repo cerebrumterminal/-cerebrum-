@@ -239,12 +239,6 @@ body {
 
 .price { color: var(--amber); font-weight: 500; white-space: nowrap; }
 .idx { color: var(--cyan); width: 2.2em; }
-.nowrap { white-space: nowrap; }
-
-.help-narrow,
-.catalog-narrow {
-  display: none;
-}
 
 .preview-wrap {
   margin: 12px 0 16px;
@@ -356,66 +350,5 @@ a:hover { color: var(--cyan-hot); }
   .boot-title { font-size: 22px; letter-spacing: 0.28em; }
   .catalog { font-size: 12px; }
   .pay-row { grid-template-columns: 1fr; gap: 2px; }
-
-  .help-wide,
-  .catalog-wide,
-  .catalog-hint-wide {
-    display: none;
-  }
-
-  .help-narrow,
-  .catalog-narrow {
-    display: block;
-    white-space: normal;
-    word-break: normal;
-    overflow-wrap: normal;
-  }
-
-  .help-item { margin: 0 0 0.8em; }
-  .help-desc {
-    display: block;
-    margin-top: 0.12em;
-    padding-left: 1.25em;
-    color: var(--text-dim);
-  }
-
-  .cat-card { margin: 0 0 0.95em; }
-  .cat-title { white-space: nowrap; }
-  .cat-meta,
-  .cat-hint {
-    white-space: nowrap;
-    color: var(--text-dim);
-  }
-  .cat-meta { margin-top: 0.12em; }
-
-  .psum {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.12em;
-    white-space: normal;
-  }
-  .psum-sep { display: none; }
-  .psum-name,
-  .psum-fmt,
-  .psum-size,
-  .psum-head { white-space: nowrap; }
-  .psum-sku,
-  .psum-sku-sep { display: none; }
-
-  .output {
-    word-break: normal;
-    overflow-wrap: anywhere;
-  }
-  .pay-box .v {
-    word-break: break-all;
-    overflow-wrap: anywhere;
-  }
-  .qr { max-width: 100%; }
-  .qr canvas,
-  .qr img {
-    max-width: 100%;
-    height: auto;
-  }
   .statusbar { flex-direction: column; align-items: flex-start; gap: 4px; }
 }

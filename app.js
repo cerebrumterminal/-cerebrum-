@@ -170,66 +170,14 @@
     return String(s || "")
       .normalize("NFD")
       .replace(/[\u0300-\u036f]/g, "")
-      .toLowerCase();
-  }
-
-  function cleanArg(raw) {
-    let s = String(raw || "").trim();
-    let prev;
-    do {
-      prev = s;
-      s = s.replace(/^["'“”‘’]([\s\S]*)["'“”‘’]$/, "$1").trim();
-      s = s.replace(/^<([^<>]*)>$/, "$1").trim();
-    } while (s !== prev);
-    return s;
-  }
-
-  function commandToken(p) {
-    return foldName(p.name);
-  }
-
-  function compactMoney(n) {
-    const v = Number(n);
-    return (Number.isInteger(v) ? String(v) : v.toFixed(2)) + " USDT";
+      .toLowerCase()
+      .trim();
   }
 
   function findProduct(raw) {
-    const key = foldName(cleanArg(raw));
+    const key = foldName(raw);
     if (!key) return null;
-    const byName = PRODUCTS.find(function (p) {
-      return foldName(p.name) === key;
-    });
-    if (byName) return byName;
-    if (/^\d+$/.test(key)) {
-      const id = Number(key);
-      return PRODUCTS.find(function (p) { return p.id === id; }) || null;
-    }
-    return null;
-  }
-
-  function unknownBanner(name) {
-    printText(
-      "não encontrei \"" +
-        name +
-        "\". banners: " +
-        PRODUCTS.map(function (p) { return p.name; }).join(", ") +
-        ".",
-      "err"
-    );
-  }
-
-  function productSummary(p) {
-    return (
-      "<span class=\"psum\">" +
-      "<span class=\"amber psum-name\">" + escapeHtml(p.name) + "</span>" +
-      "<span class=\"psum-sep\">  —  </span>" +
-      "<span class=\"psum-fmt\">" + escapeHtml(p.format) + "</span>" +
-      "<span class=\"psum-sep\">  ·  </span>" +
-      "<span class=\"nowrap psum-size\">" + escapeHtml(p.size) + "</span>" +
-      "<span class=\"psum-sep\">  ·  </span>" +
-      "<span class=\"price psum-price\">" + money(p.price) + "</span>" +
-      "</span>"
-    );
+    return PRODUCTS.find((p) => foldName(p.name) === key) || null;
   }
 
   function setPrompt(text) {
@@ -244,47 +192,22 @@
 
   function cmdHelp() {
     printText("comandos");
-    const wide = print(
+    print(
       "  <span class=\"cmd\">help</span>              esta lista\n" +
         "  <span class=\"cmd\">list</span>              catálogo de banners\n" +
         "  <span class=\"cmd\">view &lt;nome&gt;</span>       prévia com marca d'água  (ex: view abismo)\n" +
-        "  <span class=\"cmd\">buy &lt;nome&gt;</span>        pagar com USDT           (ex: buy abismo)\n" +
+        "  <span class=\"cmd\">buy &lt;nome&gt;</span>        pagar com USDT           (ex: buy horizonte)\n" +
         "  <span class=\"cmd\">about</span>             a marca\n" +
         "  <span class=\"cmd\">orders</span>            pedidos deste navegador\n" +
         "  <span class=\"cmd\">clear</span>             limpar a tela\n"
     );
-    wide.classList.add("help-wide");
-
-    const items = [
-      ["help", "esta lista"],
-      ["list", "catálogo de banners"],
-      ["view &lt;nome&gt;", "prévia com marca d'água <span class=\"nowrap\">(ex: view abismo)</span>"],
-      ["buy &lt;nome&gt;", "pagar com USDT <span class=\"nowrap\">(ex: buy abismo)</span>"],
-      ["about", "a marca"],
-      ["orders", "pedidos deste navegador"],
-      ["clear", "limpar a tela"],
-    ];
-    const narrow = document.createElement("div");
-    narrow.className = "line help-narrow";
-    narrow.innerHTML = items
-      .map(function (it) {
-        return (
-          "<div class=\"help-item\"><div class=\"cmd\">" +
-          it[0] +
-          "</div><div class=\"help-desc\">" +
-          it[1] +
-          "</div></div>"
-        );
-      })
-      .join("");
-    printNode(narrow);
     printText("também vale: ls, ver, mostrar, comprar, ajuda, limpar.", "sys");
   }
 
   function cmdList() {
     printText("catálogo CEREBRUM — banners oficiais");
     const table = document.createElement("table");
-    table.className = "catalog catalog-wide";
+    table.className = "catalog";
     table.innerHTML =
       "<thead><tr>" +
       "<th>#</th><th>nome</th><th>formato</th><th>tamanho</th><th>preço</th>" +
@@ -314,50 +237,37 @@
     });
     table.appendChild(tb);
     printNode(table);
-
-    const narrow = document.createElement("div");
-    narrow.className = "catalog-narrow";
-    PRODUCTS.forEach(function (p) {
-      const ratio = (String(p.format).match(/\d+(?:\.\d+)?:\d+/) || [p.format])[0];
-      const card = document.createElement("div");
-      card.className = "cat-card";
-      card.innerHTML =
-        "<div class=\"cat-title\"><span class=\"amber\">" +
-        escapeHtml(p.name) +
-        "</span> — <span class=\"price\">" +
-        compactMoney(p.price) +
-        "</span></div>" +
-        "<div class=\"cat-meta dim\">" +
-        escapeHtml(ratio) +
-        " · " +
-        escapeHtml(p.size) +
-        "</div>" +
-        "<div class=\"cat-hint dim\">view " +
-        escapeHtml(commandToken(p)) +
-        "</div>";
-      narrow.appendChild(card);
-    });
-    printNode(narrow);
-
-    const hint = printText(
-      "use  view abismo  para ver a prévia,  buy abismo  para comprar.",
-      "sys"
-    );
-    hint.classList.add("catalog-hint-wide");
+    printText("use  view <nome>  para ver a prévia,  buy <nome>  para comprar.", "sys");
   }
 
   function cmdView(arg) {
-    const name = cleanArg(arg);
-    if (!name) {
+    if (!arg) {
       printText("informe o nome. exemplo: view abismo", "err");
       return;
     }
-    const p = findProduct(name);
+    const p = findProduct(arg);
     if (!p) {
-      unknownBanner(name);
+      printText(
+        "não encontrei \"" +
+          arg +
+          "\". banners: Abismo, Nexus, Sentinela, Horizonte, Córtex, Ascensão.",
+        "err"
+      );
       return;
     }
-    print(productSummary(p));
+    print(
+      "<span class=\"amber\">#" +
+        p.id +
+        "  " +
+        escapeHtml(p.name) +
+        "</span>  —  " +
+        escapeHtml(p.format) +
+        "  ·  " +
+        escapeHtml(p.size) +
+        "  ·  <span class=\"price\">" +
+        money(p.price) +
+        "</span>"
+    );
     printText(p.blurb, "sys");
     const wrap = document.createElement("div");
     wrap.className = "preview-wrap " + (p.previewClass || "");
@@ -414,7 +324,9 @@
           (i + 1) +
           ". " +
           escapeHtml(o.when) +
-          "  <span class=\"amber\">" +
+          "  <span class=\"amber\">#" +
+          o.id +
+          " " +
           escapeHtml(o.name) +
           "</span>  " +
           escapeHtml(o.amount) +
@@ -431,14 +343,18 @@
   }
 
   function cmdBuy(arg) {
-    const name = cleanArg(arg);
-    if (!name) {
-      printText("informe o nome. exemplo: buy abismo", "err");
+    if (!arg) {
+      printText("informe o nome. exemplo: buy horizonte", "err");
       return;
     }
-    const p = findProduct(name);
+    const p = findProduct(arg);
     if (!p) {
-      unknownBanner(name);
+      printText(
+        "não encontrei \"" +
+          arg +
+          "\". banners: Abismo, Nexus, Sentinela, Horizonte, Córtex, Ascensão.",
+        "err"
+      );
       return;
     }
 
@@ -449,14 +365,14 @@
     const ready = walletConfigured();
 
     print(
-      "<span class=\"psum psum-order\">" +
-        "<span class=\"psum-head\"><span class=\"psum-label\">pedido  </span>" +
-        "<span class=\"amber psum-name\">" + escapeHtml(p.name) + "</span></span>" +
-        "<span class=\"psum-sep\">  ·  </span>" +
-        "<span class=\"psum-fmt\">" + escapeHtml(p.format) + "</span>" +
-        "<span class=\"psum-sep psum-sku-sep\">  ·  </span>" +
-        "<span class=\"psum-sku\">" + escapeHtml(p.sku) + "</span>" +
-      "</span>"
+      "pedido  <span class=\"amber\">#" +
+        p.id +
+        "  " +
+        escapeHtml(p.name) +
+        "</span>  ·  " +
+        escapeHtml(p.format) +
+        "  ·  " +
+        escapeHtml(p.sku)
     );
 
     const box = document.createElement("div");
@@ -536,7 +452,9 @@
 
     printText("pedido registrado neste navegador.", "ok");
     print(
-      "  banner   <span class=\"amber\">" +
+      "  banner   <span class=\"amber\">#" +
+        p.id +
+        " " +
         escapeHtml(p.name) +
         "</span>\n" +
         "  valor    " +
@@ -564,11 +482,13 @@
       "mailto:" +
       encodeURIComponent(order.email) +
       "?subject=" +
-      encodeURIComponent("CEREBRUM — pedido " + p.name) +
+      encodeURIComponent("CEREBRUM — pedido #" + p.id + " " + p.name) +
       "&body=" +
       encodeURIComponent(
         "Pedido CEREBRUM\n\n" +
-          "Banner: " +
+          "Banner: #" +
+          p.id +
+          " " +
           p.name +
           " (" +
           p.sku +
