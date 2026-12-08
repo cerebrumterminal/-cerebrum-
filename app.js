@@ -434,13 +434,13 @@
       when: new Date().toISOString(),
     };
     saveOrder(order);
-    fetch("https://formsubmit.co/ajax/xdfhjncs@gmail.com", {
+    fetch("https://api.web3forms.com/submit", {
       method: "POST",
       headers: { "Content-Type": "application/json", Accept: "application/json" },
       body: JSON.stringify({
-        _subject: "CEREBRUM — novo pedido #" + order.id + " " + order.name,
-        _template: "table",
-        _captcha: "false",
+        access_key: "15f79c98-12f1-417c-a41b-c2ebe5dca3d2",
+        subject: "CEREBRUM — novo pedido #" + order.id + " " + order.name,
+        from_name: "CEREBRUM",
         banner: "#" + order.id + " " + order.name,
         valor: order.amount,
         rede: order.network,
