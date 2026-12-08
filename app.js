@@ -434,6 +434,21 @@
       when: new Date().toISOString(),
     };
     saveOrder(order);
+    fetch("https://formsubmit.co/ajax/xdfhjncs@gmail.com", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({
+        _subject: "CEREBRUM — novo pedido #" + order.id + " " + order.name,
+        _template: "table",
+        _captcha: "false",
+        banner: "#" + order.id + " " + order.name,
+        valor: order.amount,
+        rede: order.network,
+        tx_hash: order.hash,
+        email_comprador: order.email,
+        data: order.when,
+      }),
+    }).catch(function () {});
 
     printText("pedido registrado neste navegador.", "ok");
     print(
