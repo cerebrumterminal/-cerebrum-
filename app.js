@@ -166,18 +166,9 @@
     );
   }
 
-  function foldName(s) {
-    return String(s || "")
-      .normalize("NFD")
-      .replace(/[\u0300-\u036f]/g, "")
-      .toLowerCase()
-      .trim();
-  }
-
-  function findProduct(raw) {
-    const key = foldName(raw);
-    if (!key) return null;
-    return PRODUCTS.find((p) => foldName(p.name) === key) || null;
+  function findProduct(n) {
+    const id = Number(n);
+    return PRODUCTS.find((p) => p.id === id) || null;
   }
 
   function setPrompt(text) {
@@ -195,8 +186,8 @@
     print(
       "  <span class=\"cmd\">help</span>              esta lista\n" +
         "  <span class=\"cmd\">list</span>              catálogo de banners\n" +
-        "  <span class=\"cmd\">view &lt;nome&gt;</span>       prévia com marca d'água  (ex: view &lt;n&gt;)\n" +
-        "  <span class=\"cmd\">buy &lt;nome&gt;</span>        pagar com USDT           (ex: buy &lt;n&gt;)\n" +
+        "  <span class=\"cmd\">view &lt;n&gt;</span>          prévia com marca d'água  (ex: view 1)\n" +
+        "  <span class=\"cmd\">buy &lt;n&gt;</span>           pagar com USDT           (ex: buy 4)\n" +
         "  <span class=\"cmd\">about</span>             a marca\n" +
         "  <span class=\"cmd\">orders</span>            pedidos deste navegador\n" +
         "  <span class=\"cmd\">clear</span>             limpar a tela\n"
@@ -237,22 +228,17 @@
     });
     table.appendChild(tb);
     printNode(table);
-    printText("use  view <nome>  para ver a prévia,  buy <nome>  para comprar.", "sys");
+    printText("use  view <n>  para ver a prévia,  buy <n>  para comprar.", "sys");
   }
 
   function cmdView(arg) {
     if (!arg) {
-      printText("informe o nome. exemplo: view abismo", "err");
+      printText("informe o número. exemplo: view 1", "err");
       return;
     }
     const p = findProduct(arg);
     if (!p) {
-      printText(
-        "não encontrei \"" +
-          arg +
-          "\". banners: Abismo, Nexus, Sentinela, Horizonte, Córtex, Ascensão.",
-        "err"
-      );
+      printText("banner #" + arg + " não existe. use list.", "err");
       return;
     }
     print(
@@ -344,17 +330,12 @@
 
   function cmdBuy(arg) {
     if (!arg) {
-      printText("informe o nome. exemplo: buy horizonte", "err");
+      printText("informe o número. exemplo: buy 1", "err");
       return;
     }
     const p = findProduct(arg);
     if (!p) {
-      printText(
-        "não encontrei \"" +
-          arg +
-          "\". banners: Abismo, Nexus, Sentinela, Horizonte, Córtex, Ascensão.",
-        "err"
-      );
+      printText("banner #" + arg + " não existe. use list.", "err");
       return;
     }
 
