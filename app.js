@@ -195,8 +195,8 @@
     print(
       "  <span class=\"cmd\">help</span>              esta lista\n" +
         "  <span class=\"cmd\">list</span>              catálogo de banners\n" +
-        "  <span class=\"cmd\">view &lt;n&gt;</span>          prévia com marca d'água  (ex: view abismo)\n" +
-        "  <span class=\"cmd\">buy &lt;n&gt;</span>           pagar com USDT           (ex: buy horizonte)\n" +
+        "  <span class=\"cmd\">view &lt;nome&gt;</span>       prévia com marca d'água  (ex: view &lt;n&gt;)\n" +
+        "  <span class=\"cmd\">buy &lt;nome&gt;</span>        pagar com USDT           (ex: buy &lt;n&gt;)\n" +
         "  <span class=\"cmd\">about</span>             a marca\n" +
         "  <span class=\"cmd\">orders</span>            pedidos deste navegador\n" +
         "  <span class=\"cmd\">clear</span>             limpar a tela\n"
